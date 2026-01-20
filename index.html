@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>究極の無駄サイト</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: 'sans-serif';
+            overflow: hidden;
+        }
+        #escape-button {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff4757;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        #message {
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="escape-button">ここをクリック！</button>
+
+    <div id="message">
+        <h1>おめでとうございます！</h1>
+        <p>あなたの貴重な数秒間を無駄にすることに成功しました。</p>
+        <button onclick="location.reload()">もう一度無駄にする</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('escape-button');
+        const msg = document.getElementById('message');
+
+        // ボタンが逃げる処理
+        btn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        });
+
+        // 万が一クリックできた時の処理
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            msg.style.display = 'block';
+            alert('！！？！？！？');
+        });
+    </script>
+</body>
+</html>
